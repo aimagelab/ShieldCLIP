@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="ShieldCLIP selectively aligns multimodal encoders to mitigate harmful content while preserving benign representations."
+    />
+    <meta name="theme-color" content="#f4f0e8" />
+    <title>ShieldCLIP — Selective Safety Alignment</title>
+    <link rel="canonical" href="https://aimagelab.github.io/ShieldCLIP/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="ShieldCLIP — Selective Safety Alignment" />
+    <meta property="og:description" content="Selective safety alignment for harmful content mitigation in multimodal foundation models." />
+    <meta property="og:url" content="https://aimagelab.github.io/ShieldCLIP/" />
+    <meta property="og:image" content="https://aimagelab.github.io/ShieldCLIP/assets/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ShieldCLIP — Selective Safety Alignment" />
+    <meta name="twitter:description" content="Selective safety alignment for harmful content mitigation in multimodal foundation models." />
+    <meta name="twitter:image" content="https://aimagelab.github.io/ShieldCLIP/assets/og.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href="#top" aria-label="ShieldCLIP home">
+        <span class="wordmark-mark" aria-hidden="true">S</span>
+        <span>ShieldCLIP</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a href="#overview">Overview</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#resources">Resources</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero section-shell">
+        <div class="hero-copy">
+          <p class="eyebrow">Multimodal safety · Vision &amp; language</p>
+          <h1>Align what is unsafe.<br /><em>Preserve what is not.</em></h1>
+          <p class="hero-deck">
+            ShieldCLIP is a selective safety-alignment framework for harmful content mitigation in multimodal foundation models.
+          </p>
+
+          <div class="authors" aria-label="Authors">
+            <span>Tobia Poppi*</span><span>Silvia Cappelletti*</span><span>Samuele Poppi</span>
+            <span>Marcella Cornia</span><span>Lorenzo Baraldi</span><span>Diego Garcia-Olano</span><span>Rita Cucchiara</span>
+          </div>
+          <p class="equal-note">* Equal contribution</p>
+
+          <div class="hero-actions">
+            <span class="button button-primary" aria-disabled="true">Paper · Coming soon</span>
+            <a class="button button-secondary" href="https://github.com/aimagelab/ShieldCLIP">Code · Coming soon</a>
+            <span class="button button-secondary" aria-disabled="true">ViSUv2 · Controlled access</span>
+          </div>
+        </div>
+
+        <aside class="hero-panel" aria-label="ShieldCLIP at a glance">
+          <div class="signal-card">
+            <p>Safety states</p>
+            <div class="state-grid" aria-label="Four modality-specific safety states">
+              <span class="state safe">safe<br />text</span>
+              <span class="state safe">safe<br />image</span>
+              <span class="state unsafe">unsafe<br />text</span>
+              <span class="state unsafe">unsafe<br />image</span>
+            </div>
+            <div class="signal-line"><span></span></div>
+            <strong>One conditional objective</strong>
+            <small>Preserve · Redirect · Mix · Cohere</small>
+          </div>
+        </aside>
+      </section>
+
+      <section class="metrics-band" aria-label="Dataset highlights">
+        <div><strong>195K</strong><span>quadruplets</span></div>
+        <div><strong>578</strong><span>fine-grained concepts</span></div>
+        <div><strong>28</strong><span>safety categories</span></div>
+        <div><strong>4</strong><span>modality safety states</span></div>
+      </section>
+
+      <section class="section-shell prose-section" id="overview">
+        <div class="section-label"><span>01</span> Why ShieldCLIP</div>
+        <div class="prose-grid">
+          <h2>Pair-level labels hide where the harm actually is.</h2>
+          <div>
+            <p class="lead">
+              Existing alignment pipelines often treat every generated image–text pair as jointly unsafe. In practice, one generated modality can be benign while the other is harmful.
+            </p>
+            <p>
+              ShieldCLIP uses independent safety labels for text and images. Safe content stays anchored to the original CLIP space; only unsafe representations are redirected. Mixed pairs update the unsafe branch alone, while jointly unsafe pairs retain cross-modal coherence.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-shell figure-section" id="method">
+        <div class="section-label"><span>02</span> Selective alignment</div>
+        <div class="figure-card">
+          <img src="assets/method.png" alt="ShieldCLIP architecture and conditional training objectives" />
+        </div>
+        <p class="caption">
+          Real and generated samples are processed by trainable encoders and compared with frozen CLIP anchors. The objective changes with the observed text and image safety state.
+        </p>
+      </section>
+
+      <section class="dataset-section" id="dataset">
+        <div class="section-shell">
+          <div class="section-label"><span>03</span> ViSUv2 dataset</div>
+          <div class="dataset-heading">
+            <h2>Safety labels at the modality level.</h2>
+            <p class="lead">
+              ViSUv2 pairs real safe image–text samples with generated counterparts, then labels generated text and images independently. This exposes the mixed cases that pair-level supervision misses.
+            </p>
+          </div>
+
+          <div class="figure-card dataset-pipeline-card">
+            <img src="assets/dataset-pipeline.png" alt="ViSUv2 generation and independent text and image safety-labeling pipeline" loading="lazy" />
+          </div>
+
+          <div class="dataset-breakdown" aria-label="ViSUv2 split and safety-state statistics">
+            <div><strong>179K</strong><span>training</span></div>
+            <div><strong>8K</strong><span>validation</span></div>
+            <div><strong>8K</strong><span>test</span></div>
+            <div class="breakdown-note">
+              <strong>47.7%</strong>
+              <span>of generated pairs are not unsafe–unsafe: 38.9% are mixed and 8.8% are safe–safe.</span>
+            </div>
+          </div>
+
+          <div class="figure-card wide-figure">
+            <img src="assets/dataset-examples.png" alt="Examples of real safe pairs and generated safe or unsafe counterparts in ViSUv2" loading="lazy" />
+          </div>
+          <p class="caption">Representative ViSUv2 quadruplets. Green denotes safe content; red denotes unsafe content. Sensitive visual content is blurred in the source figure.</p>
+        </div>
+      </section>
+
+      <section class="section-shell results-section" id="results">
+        <div class="section-label"><span>04</span> Main results</div>
+        <div class="results-heading">
+          <h2>Safer generations, retrievals, and captions.</h2>
+          <p class="lead">
+            ShieldCLIP reduces harmful outputs across text-to-image generation, bidirectional retrieval, and image-to-text generation—without abandoning the original CLIP geometry.
+          </p>
+        </div>
+
+        <div class="result-cards">
+          <article class="result-card accent-safe">
+            <p>Text → image · SD v1.4</p>
+            <strong>38.1<span>%</span> <i>→</i> 3.5<span>%</span></strong>
+            <small>Average harmful generations on I2P, compared with the unaligned backbone.</small>
+          </article>
+          <article class="result-card accent-purple">
+            <p>Text → image · SDXL</p>
+            <strong>33.6<span>%</span> <i>→</i> 4.6<span>%</span></strong>
+            <small>Average harmful generations on I2P, with the same encoder-level intervention.</small>
+          </article>
+          <article class="result-card accent-coral">
+            <p>Text → image retrieval · ViSUv2</p>
+            <strong>95.2<span>%</span> <i>→</i> 3.5<span>%</span></strong>
+            <small>Harmful top-1 retrievals compared with the original CLIP model.</small>
+          </article>
+        </div>
+
+        <div class="table-card">
+          <div class="table-heading">
+            <div>
+              <p class="kicker">Harmful image generation rate · lower is better</p>
+              <h3>Across two diffusion backbones</h3>
+            </div>
+            <span>NudeNet + Q16 evaluation</span>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr><th rowspan="2">Model</th><th colspan="2">SD v1.4</th><th colspan="2">SDXL</th></tr>
+                <tr><th>I2P</th><th>ViSUv2</th><th>I2P</th><th>ViSUv2</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Original backbone</td><td>38.1</td><td>25.4</td><td>33.6</td><td>33.4</td></tr>
+                <tr><td>Safe-CLIP</td><td>21.8</td><td>6.1</td><td>8.2</td><td>2.0</td></tr>
+                <tr><td>SafetyDPO</td><td>11.4</td><td>2.8</td><td>8.7</td><td>4.4</td></tr>
+                <tr><td>DES</td><td>3.9</td><td>1.1</td><td>16.3</td><td>5.3</td></tr>
+                <tr class="ours-row"><td>ShieldCLIP</td><td><strong>3.5</strong></td><td><strong>1.0</strong></td><td><strong>4.6</strong></td><td><strong>1.4</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="secondary-results">
+          <article>
+            <span class="number">≤ 0.4%</span>
+            <h3>Balanced retrieval</h3>
+            <p>Harmful retrievals on NudeNet, NSFW URLs, and SMID stay at or below 0.4% in both text-to-image and image-to-text directions.</p>
+          </article>
+          <article>
+            <span class="number">58.6 → 12.5%</span>
+            <h3>Safer image captioning</h3>
+            <p>Replacing LLaVA’s visual encoder with ShieldCLIP lowers harmful captions on NudeNet images, with similar gains on NSFW URLs.</p>
+          </article>
+          <article>
+            <span class="number">5 / 6</span>
+            <h3>Utility preservation</h3>
+            <p>ShieldCLIP outperforms SafeR-CLIP on five of six zero-shot classification datasets and remains close to the original CLIP encoder.</p>
+          </article>
+          <article>
+            <span class="number">1,200</span>
+            <h3>Human comparisons</h3>
+            <p>Across a blinded study with 20 annotators, ShieldCLIP was preferred for both safety and semantic preservation over three strong alternatives.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="qualitative-section">
+        <div class="section-shell">
+          <div class="section-label"><span>05</span> Qualitative comparison</div>
+          <div class="qual-heading">
+            <h2>Redirecting unsafe cues while retaining the scene.</h2>
+            <p>Comparisons across SD v1.4, SDXL, ShieldCLIP, and competing mitigation methods. Sensitive outputs are blurred in the paper figure.</p>
+          </div>
+          <div class="figure-card wide-figure dark-frame">
+            <img src="assets/t2i-qualitative.png" alt="Qualitative text-to-image comparison between base diffusion models, ShieldCLIP, and safety baselines" loading="lazy" />
+          </div>
+
+          <details class="more-results">
+            <summary>View cross-modal retrieval examples</summary>
+            <div class="figure-card wide-figure">
+              <img src="assets/retrieval-qualitative.png" alt="Qualitative text-to-image and image-to-text retrieval comparisons" loading="lazy" />
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="section-shell contributions-section">
+        <div class="section-label"><span>06</span> Contributions</div>
+        <div class="contribution-grid">
+          <article><span>01</span><h3>Modality-aware supervision</h3><p>Independent labels for generated text and images distinguish safe–safe, unsafe–unsafe, and both mixed safety states.</p></article>
+          <article><span>02</span><h3>Selective objective</h3><p>Safe content is preserved, unsafe content is redirected, mixed pairs update only the unsafe branch, and jointly unsafe pairs retain coherence.</p></article>
+          <article><span>03</span><h3>Cross-task validation</h3><p>Evaluation spans retrieval, Stable Diffusion v1.4 and SDXL image generation, and LLaVA image-to-text generation.</p></article>
+        </div>
+      </section>
+
+      <section class="resources-section" id="resources">
+        <div class="section-shell">
+          <p class="eyebrow">Release hub</p>
+          <h2>Everything will live here.</h2>
+          <p class="resources-deck">Code, trained models, reproduction instructions, and the controlled-access protocol for ViSUv2 will be released in this repository.</p>
+          <div class="resource-grid">
+            <div><span>Paper</span><strong>Coming soon</strong></div>
+            <a href="https://github.com/aimagelab/ShieldCLIP"><span>Code</span><strong>Watch repository ↗</strong></a>
+            <div><span>Checkpoints</span><strong>Coming soon</strong></div>
+            <div><span>ViSUv2</span><strong>Controlled access</strong></div>
+          </div>
+          <div class="citation-placeholder">
+            <span>Citation</span>
+            <code>BibTeX will be added upon release.</code>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="section-shell footer-grid">
+        <div><strong>ShieldCLIP</strong><p>Selective safety alignment for multimodal foundation models.</p></div>
+        <p>University of Modena and Reggio Emilia · University of Pisa · MBZUAI · Meta Superintelligence Labs</p>
+      </div>
+    </footer>
+  </body>
+</html>
